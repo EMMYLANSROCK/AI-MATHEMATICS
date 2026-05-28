@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale="1.0">
+<title>Math AI Smart System</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    display:flex;
+    gap:15px;
+}
+
+.box{
+    width:300px;
+    padding:15px;
+    background:#0b1220;
+    border:1px solid #334155;
+    border-radius:12px;
+    text-align:center;
+}
+
+h2{ color:#a7f3d0; font-size:16px; }
+
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border-radius:8px;
+    border:1px solid #334155;
+    background:#111827;
+    color:white;
+}
+
+button{
+    padding:8px;
+    margin:3px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#22c55e;
+    font-weight:bold;
+    width:48%;
+}
+
+button:hover{ background:#16a34a; }
+
+.result{
+    margin-top:10px;
+    padding:10px;
+    background:#111827;
+    border-radius:10px;
+    border:1px solid #334155;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PART 1 -->
+<div class="box">
+<h2>📘 Basic Arithmetic Engine</h2>
+
+<input id="a1" placeholder="Value 1">
+<input id="a2" placeholder="Value 2">
+<input id="a3" placeholder="Value 3">
+<input id="a4" placeholder="Value 4">
+
+<button onclick="basic('add')">Add</button>
+<button onclick="basic('sub')">Sub</button>
+<button onclick="basic('mul')">Mul</button>
+<button onclick="basic('div')">Div</button>
+<button onclick="basic('sqrt')">Sqrt</button>
+
+<div class="result" id="res1">Result...</div>
+</div>
+
+<!-- PART 2 -->
+<div class="box">
+<h2>📊 Trigonometry Calculator (Angles & Functions)</h2>
+
+<input id="x" placeholder="Angle">
+
+<button onclick="trig('sin')">Sin</button>
+<button onclick="trig('cos')">Cos</button>
+<button onclick="trig('tan')">Tan</button>
+<button onclick="trig('cot')">Cotan</button>
+<button onclick="trig('csc')">Cosec</button>
+<button onclick="trig('cosin')">Cosin</button>
+
+<div class="result" id="res2">Result...</div>
+</div>
+
+<!-- PART 3 -->
+<div class="box">
+<h2>📐 Geometry & 3D Shapes Analyzer</h2>
+
+<div id="shapeInputs"></div>
+
+<button onclick="setShape('square')">Square</button>
+<button onclick="setShape('rectangle')">Rectangle</button>
+<button onclick="setShape('circle')">Circle</button>
+<button onclick="setShape('triangle')">Triangle</button>
+<button onclick="setShape('tube')">Tube</button>
+
+<button onclick="calcShape()" style="width:100%; background:#38bdf8; color:black;">
+🟢 GET RESULT
+</button>
+
+<div class="result" id="res3">Shape result...</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===== BASIC ===== */
+function val(id){
+    return parseFloat(document.getElementById(id)?.value) || 0;
+}
+
+function basic(op){
+    let a=val("a1"), b=val("a2"), c=val("a3"), d=val("a4");
+    let r=0;
+
+    if(op==="add") r=a+b+c+d;
+    if(op==="sub") r=a-b-c-d;
+    if(op==="mul") r=a*b*(c||1)*(d||1);
+    if(op==="div") r=b!==0?a/b:"Error";
+    if(op==="sqrt") r=Math.sqrt(a);
+
+    document.getElementById("res1").innerHTML="🟢 "+r;
+    document.querySelectorAll("#a1,#a2,#a3,#a4").forEach(i=>i.value="");
+}
+
+/* ===== TRIG ===== */
+function trig(type){
+    let x=val("x");
+    let rad=x*Math.PI/180;
+    let r=0;
+
+    if(type==="sin") r=Math.sin(rad);
+    if(type==="cos") r=Math.cos(rad);
+    if(type==="tan") r=Math.tan(rad);
+    if(type==="cot") r=1/Math.tan(rad);
+    if(type==="csc") r=1/Math.sin(rad);
+    if(type==="cosin") r=Math.cos(rad);
+
+    document.getElementById("res2").innerHTML="📊 "+r;
+    document.getElementById("x").value="";
+}
+
+/* ===== SHAPES ===== */
+let shape="";
+
+function setShape(s){
+    shape=s;
+
+    if(s==="square"){
+        document.getElementById("shapeInputs").innerHTML=`<input id="s1" placeholder="Side">`;
+    }
+
+    if(s==="rectangle"){
+        document.getElementById("shapeInputs").innerHTML=`
+        <input id="s1" placeholder="Length">
+        <input id="s2" placeholder="Width">
+        `;
+    }
+
+    if(s==="circle"){
+        document.getElementById("shapeInputs").innerHTML=`<input id="s1" placeholder="Radius">`;
+    }
+
+    if(s==="triangle"){
+        document.getElementById("shapeInputs").innerHTML=`
+        <input id="s1" placeholder="Base">
+        <input id="s2" placeholder="Height">
+        `;
+    }
+
+    if(s==="tube"){
+        document.getElementById("shapeInputs").innerHTML=`
+        <input id="s1" placeholder="Radius">
+        <input id="s2" placeholder="Height">
+        `;
+    }
+}
+
+function calcShape(){
+
+    let a=val("s1"), b=val("s2");
+    let r="";
+
+    if(shape==="square"){
+        r=`Area: ${a*a} | Perimeter: ${4*a}`;
+    }
+
+    if(shape==="rectangle"){
+        r=`Area: ${a*b} | Perimeter: ${2*(a+b)}`;
+    }
+
+    if(shape==="circle"){
+        r=`Area: ${Math.PI*a*a} | Circumference: ${2*Math.PI*a}`;
+    }
+
+    if(shape==="triangle"){
+        r=`Area: ${0.5*a*b}`;
+    }
+
+    if(shape==="tube"){
+        let volume=Math.PI*a*a*b;
+        let surface=2*Math.PI*a*(a+b);
+        r=`Volume: ${volume.toFixed(2)} | Surface: ${surface.toFixed(2)}`;
+    }
+
+    document.getElementById("res3").innerHTML="📐 "+r;
+
+    document.querySelectorAll("#shapeInputs input").forEach(i=>i.value="");
+}
+
+</script>
+
+</body>
+</html>
